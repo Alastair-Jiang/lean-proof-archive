@@ -4,8 +4,8 @@
 
 1. 为问题选一个稳定的英文名称。以下用 `<Name>` 表示 Lean 模块名，用 `<id>` 表示目录索引里的标识。例如 `ErdosStraus` 对应 `erdos-straus`。
 2. 建立目录 `ProofArchive/<Name>/`，将 [问题说明模板](templates/problem.md) 复制为该目录的 `README.md`。填写原始出处、问题在文献中的编号或页码，以及用自己的话写出的英文题意。遇到同名的不同版本，写明本题采用的版本。
-3. 在 `Statement.lean` 的 `ProofArchive.<Name>` 命名空间内定义 `def Statement : Prop := …`。逐项核对量词顺序、定义域、边界条件以及结论。分式要写清运算所在的数系和分母条件。若已知附加条件是必要的，在题意和签名中同时体现。
-4. 在同目录创建 `Proof.lean`，先只写 `import ProofArchive.<Name>.Statement`。在根文件 `ProofArchive.lean` 增加 `import ProofArchive.<Name>.Proof`。个人分支可以保留尚在编写的证明。
+3. 参照现有题目的 `Statement.lean`，以 `module` 开头，通过 `public import` 引入所需定义。在 `ProofArchive.<Name>` 命名空间内写 `@[expose] public def Statement : Prop := …`，使读者能在其他模块里展开命题。逐项核对量词、定义域、边界条件和结论。分式要明确数系和分母条件。
+4. 参照现有题目的 `Proof.lean`，以 `module` 开头，写入 `public import ProofArchive.<Name>.Statement`，在 `public section` 里编写供他人引用的引理和定理。在根文件 `ProofArchive.lean` 增加 `public import ProofArchive.<Name>.Proof`。个人分支可以保留尚在编写的证明。
 5. 在根目录 [catalog.json](catalog.json) 的 `problems` 数组追加一条记录。用实际命名和原题链接替换下面的占位文本。新增条目沿用 `statement` 状态，`theorem` 填 JSON 值 `null`。
 
 ```json

@@ -1,4 +1,6 @@
-import ProofArchive.ErdosStraus.Proof
+module
+
+public import ProofArchive.ErdosStraus.Proof
 
 /-! # Lean proof archive
 
