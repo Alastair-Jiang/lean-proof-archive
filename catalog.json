@@ -1,0 +1,12 @@
+{
+  "problems": [
+    {
+      "id": "erdos-straus",
+      "namespace": "ProofArchive.ErdosStraus",
+      "status": "statement",
+      "statement": "ProofArchive.ErdosStraus.Statement",
+      "theorem": null,
+      "source": "https://mathworld.wolfram.com/Erdos-StrausConjecture.html"
+    }
+  ]
+}

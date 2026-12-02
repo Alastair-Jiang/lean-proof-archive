@@ -1,0 +1,36 @@
+name: Verify Lean archive
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the submitted revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Build the public library and audit its axioms
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'true'
+          build-args: '--wfail'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+          axiom-audit: 'true'
+          axiom-audit-root: ProofArchive
+          axiom-audit-allow: 'propext,Classical.choice,Quot.sound'
+
+      - name: Check the problem catalog and theorem signatures
+        run: python scripts/check_catalog.py
+
+      - name: Check that the toolchain and dependency lock stayed unchanged
+        run: git diff --exit-code -- lean-toolchain lake-manifest.json
